@@ -1,43 +1,132 @@
 
 import streamlit as st
 
-# Page configuration
+# -------------------------
+# PAGE CONFIGURATION
+# -------------------------
+
 st.set_page_config(
-    page_title="AI Resume Analyzer",
+    page_title="ResumeAI | Resume Analyzer",
     page_icon="📄",
     layout="wide"
 )
 
-# Main title
-st.title("AI Resume & Job Match Analyzer")
+# -------------------------
+# CUSTOM DESIGN
+# -------------------------
+
+st.markdown("""
+<style>
+.stApp {
+    background-color: #0b1120;
+    color: #f8fafc;
+}
+
+[data-testid="stSidebar"] {
+    background-color: #111827;
+}
+
+.block-container {
+    padding-top: 2rem;
+    max-width: 1200px;
+}
+
+h1, h2, h3, p, label {
+    color: #f8fafc !important;
+}
+
+div[data-testid="stMetric"] {
+    background: #172033;
+    border: 1px solid #29364d;
+    padding: 22px;
+    border-radius: 14px;
+}
+
+.stTextArea textarea {
+    background-color: #172033;
+    color: white;
+    border-radius: 10px;
+}
+
+.stButton button {
+    background-color: #6366f1;
+    color: white;
+    border-radius: 10px;
+    border: none;
+    padding: 10px 25px;
+    font-weight: 600;
+}
+
+.stButton button:hover {
+    background-color: #4f46e5;
+    color: white;
+}
+</style>
+""", unsafe_allow_html=True)
+
+# -------------------------
+# SIDEBAR
+# -------------------------
+
+with st.sidebar:
+    st.title("📄 ResumeAI")
+    st.caption("AI-powered career assistant")
+
+    st.divider()
+
+    st.subheader("Navigation")
+    st.write("🏠 Dashboard")
+    st.write("📊 Resume Analysis")
+    st.write("🎯 Skill Insights")
+
+    st.divider()
+
+    st.caption("Version 2.0")
+    st.caption("Built with Python + Streamlit")
+
+# -------------------------
+# MAIN DASHBOARD
+# -------------------------
+
+st.title("Resume & Job Match Analyzer")
 
 st.write(
-    "Analyze your resume against a job description "
-    "and discover opportunities to improve."
+    "Discover how well your resume matches a job "
+    "description and identify skills you can improve."
 )
 
 st.divider()
 
-# Input sections
+# -------------------------
+# INPUT SECTIONS
+# -------------------------
+
 col1, col2 = st.columns(2)
 
 with col1:
-    st.subheader("Your Resume")
+    st.subheader("📄 Your Resume")
+
     resume = st.text_area(
-        "Paste your resume here",
-        height=300,
-        placeholder="Paste your resume..."
+        "Paste your resume",
+        height=280,
+        placeholder="Paste your resume content here..."
     )
 
 with col2:
-    st.subheader("Job Description")
+    st.subheader("💼 Job Description")
+
     job_description = st.text_area(
-        "Paste the job description here",
-        height=300,
-        placeholder="Paste the job description..."
+        "Paste the job description",
+        height=280,
+        placeholder="Paste the job requirements here..."
     )
 
-# Skills database
+st.write("")
+
+# -------------------------
+# SKILLS DATABASE
+# -------------------------
+
 skills = [
     "Python",
     "Machine Learning",
@@ -51,17 +140,21 @@ skills = [
     "Artificial Intelligence"
 ]
 
-# Analyze button
-if st.button("Analyze Resume", type="primary"):
+# -------------------------
+# ANALYZE BUTTON
+# -------------------------
+
+if st.button("Analyze My Resume", type="primary"):
 
     if not resume.strip() or not job_description.strip():
-        st.warning("Please enter both your resume and a job description.")
+
+        st.warning("Please enter both your resume and job description.")
 
     else:
+
         resume_lower = resume.lower()
         job_lower = job_description.lower()
 
-        # Find skills in both documents
         resume_skills = [
             skill for skill in skills
             if skill.lower() in resume_lower
@@ -72,7 +165,6 @@ if st.button("Analyze Resume", type="primary"):
             if skill.lower() in job_lower
         ]
 
-        # Find matching and missing skills
         matching = [
             skill for skill in job_skills
             if skill in resume_skills
@@ -83,40 +175,87 @@ if st.button("Analyze Resume", type="primary"):
             if skill not in resume_skills
         ]
 
-        # Calculate match percentage
         if job_skills:
             score = len(matching) / len(job_skills) * 100
         else:
             score = 0
 
-        # Display results
-        st.divider()
-        st.header("Your Analysis Results")
+        # -------------------------
+        # RESULTS DASHBOARD
+        # -------------------------
 
-        st.metric("Resume Match Score", f"{score:.1f}%")
+        st.divider()
+        st.header("📊 Your Analysis Results")
+
+        metric1, metric2, metric3 = st.columns(3)
+
+        with metric1:
+            st.metric("Match Score", f"{score:.1f}%")
+
+        with metric2:
+            st.metric("Matching Skills", len(matching))
+
+        with metric3:
+            st.metric("Skills to Develop", len(missing))
 
         st.progress(score / 100)
 
-        col3, col4 = st.columns(2)
+        st.caption(
+            "This score measures keyword coverage of the skills "
+            "in our current database. It does not predict hiring chances."
+        )
 
-        with col3:
-            st.subheader("Matching Skills")
+        st.divider()
+
+        # -------------------------
+        # SKILL ANALYSIS
+        # -------------------------
+
+        st.subheader("Skill Breakdown")
+
+        result1, result2 = st.columns(2)
+
+        with result1:
+            st.markdown("### ✅ Matching Skills")
+
             if matching:
                 for skill in matching:
                     st.success(skill)
             else:
-                st.write("No matching skills found.")
+                st.info("No matching skills found.")
 
-        with col4:
-            st.subheader("Skills to Develop")
+        with result2:
+            st.markdown("### 🎯 Skills to Develop")
+
             if missing:
                 for skill in missing:
                     st.warning(skill)
             else:
-                st.write("No missing skills detected.")
+                st.success("No missing skills detected.")
+
+        # -------------------------
+        # RECOMMENDATIONS
+        # -------------------------
+
+        st.divider()
+        st.subheader("💡 Recommendations")
+
+        if missing:
+            st.write(
+                "Consider learning or gaining experience with "
+                "these skills if they are relevant to your career goals:"
+            )
+
+            for skill in missing:
+                st.write(f"• Explore opportunities to develop {skill}.")
+
+        else:
+            st.success(
+                "Your resume includes all the skills detected "
+                "in this job description."
+            )
 
         st.info(
-            "This is an initial keyword-based analysis, "
-            "not a prediction of your hiring chances. "
-            "Review all recommendations for accuracy."
+            "Always review the results yourself. The analyzer uses "
+            "basic keyword matching and may miss related skills."
         )
