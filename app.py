@@ -61,14 +61,9 @@ div[data-testid="stMetric"] {
     color: white;
     border-radius: 10px;
 }
-
-.stButton button {
-    background-color: #6366f1;
-    color: white;
-    border-radius: 10px;
-    border: none;
-    padding: 10px 25px;
-    font-weight: 600;
+.stTextArea textarea::placeholder {
+    color: #94a3b8 !important;
+    opacity: 1 !important;
 }
 
 .stButton button:hover {
