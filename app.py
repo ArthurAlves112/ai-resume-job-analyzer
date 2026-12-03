@@ -32,6 +32,40 @@ st.markdown("""
 }
 
 h1, h2, h3, p, label {
+st.markdown("""
+<style>
+.stApp {
+    background-color: #0b1120;
+    color: #f8fafc;
+}
+
+[data-testid="stSidebar"] {
+    background-color: #111827;
+}
+
+.block-container {
+    padding-top: 2rem;
+    max-width: 1200px;
+}
+
+h1, h2, h3, p, label {
+    color: #f8fafc !important;
+}
+
+/* Readable text inside alert boxes */
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] span,
+div[data-testid="stAlert"] div {
+    color: #0f172a !important;
+    font-weight: 500;
+}
+
+/* Dark top header bar */
+header[data-testid="stHeader"] {
+    background-color: #0b1120;
+}
+
+header[data-testid="stHeader"] * {
     color: #f8fafc !important;
 }
 
@@ -63,7 +97,6 @@ div[data-testid="stMetric"] {
 }
 </style>
 """, unsafe_allow_html=True)
-
 # -------------------------
 # SIDEBAR
 # -------------------------
