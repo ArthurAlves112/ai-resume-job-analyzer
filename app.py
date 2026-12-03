@@ -52,7 +52,6 @@ h1, h2, h3, p, label {
     color: #f8fafc !important;
 }
 
-/* Readable text inside alert boxes */
 div[data-testid="stAlert"] p,
 div[data-testid="stAlert"] span,
 div[data-testid="stAlert"] div {
@@ -60,7 +59,6 @@ div[data-testid="stAlert"] div {
     font-weight: 500;
 }
 
-/* Dark top header bar */
 header[data-testid="stHeader"] {
     background-color: #0b1120;
 }
