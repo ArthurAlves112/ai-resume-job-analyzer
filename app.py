@@ -1,4 +1,3 @@
-
 import streamlit as st
 
 # -------------------------
@@ -15,23 +14,6 @@ st.set_page_config(
 # CUSTOM DESIGN
 # -------------------------
 
-st.markdown("""
-<style>
-.stApp {
-    background-color: #0b1120;
-    color: #f8fafc;
-}
-
-[data-testid="stSidebar"] {
-    background-color: #111827;
-}
-
-.block-container {
-    padding-top: 2rem;
-    max-width: 1200px;
-}
-
-h1, h2, h3, p, label {
 st.markdown("""
 <style>
 .stApp {
