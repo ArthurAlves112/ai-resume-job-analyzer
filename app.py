@@ -378,7 +378,7 @@ recommendations = generate_recommendations(missing)
 if recommendations:
             for recommendation in recommendations:
                 st.info(recommendation)
-        else:
+else:
             st.success("Your resume includes all detected job skills!")
 
         st.info(
