@@ -1,5 +1,6 @@
 import streamlit as st
 import re
+from pypdf import PdfReader
 def contains_term(text, term):
     pattern = rf"(?<!\w){re.escape(term)}(?!\w)"
     return re.search(pattern, text) is not None
