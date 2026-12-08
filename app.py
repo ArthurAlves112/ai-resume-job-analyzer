@@ -331,7 +331,7 @@ with metric2:
 with metric3:
             st.metric("Skills to Develop", len(missing))
 
-        st.progress(score / 100)
+st.progress(score / 100)
 
         st.caption(
             "This score measures keyword coverage of the skills "
