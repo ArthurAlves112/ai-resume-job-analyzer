@@ -320,7 +320,7 @@ st.write("Detected Resume Sections:")
 for section in completed_sections:
     st.success(f"✓ {section}")
 
-        metric1, metric2, metric3 = st.columns(3)
+metric1, metric2, metric3 = st.columns(3)
 
         with metric1:
             st.metric("Match Score", f"{score:.1f}%")
