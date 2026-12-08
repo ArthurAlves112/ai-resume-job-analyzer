@@ -135,18 +135,18 @@ st.write("")
 # SKILLS DATABASE
 # -------------------------
 
-skills = [
-    "Python",
-    "Machine Learning",
-    "SQL",
-    "Communication",
-    "Problem Solving",
-    "Teamwork",
-    "Data Analysis",
-    "Excel",
-    "Java",
-    "Artificial Intelligence"
-]
+skill_synonyms = {
+    "Python": ["python", "python programming"],
+    "Machine Learning": ["machine learning", "ml"],
+    "SQL": ["sql", "structured query language"],
+    "Communication": ["communication", "verbal communication"],
+    "Problem Solving": ["problem solving", "problem-solving"],
+    "Teamwork": ["teamwork", "team collaboration"],
+    "Data Analysis": ["data analysis", "data analytics"],
+    "Excel": ["excel", "microsoft excel"],
+    "Java": ["java", "java programming"],
+    "Artificial Intelligence": ["artificial intelligence", "ai"]
+}
 
 # -------------------------
 # ANALYZE BUTTON
