@@ -333,7 +333,7 @@ with metric3:
 
 st.progress(score / 100)
 
-        st.caption(
+st.caption(
             "This score measures keyword coverage of the skills "
             "in our current database. It does not predict hiring chances."
         )
