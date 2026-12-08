@@ -133,10 +133,14 @@ col1, col2 = st.columns(2)
 with col1:
     st.subheader("📄 Your Resume")
 
-    resume = st.text_area(
-        "Paste your resume",
-        height=280,
-        placeholder="Paste your resume content here..."
+    uploaded_file = st.file_uploader(
+        "Upload your resume (PDF)",
+        type=["pdf"]
+    )
+
+    resume_text = st.text_area(
+        "Or paste your resume here",
+        height=250
     )
 
 with col2:
