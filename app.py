@@ -375,7 +375,7 @@ st.subheader("💡 Resume Improvement Suggestions")
 
 recommendations = generate_recommendations(missing)
 
-        if recommendations:
+if recommendations:
             for recommendation in recommendations:
                 st.info(recommendation)
         else:
