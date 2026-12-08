@@ -10,6 +10,26 @@ def contains_term(text, term):
 
 def generate_recommendations(missing_skills):
     recommendations = []
+def calculate_resume_quality(resume):
+    resume_lower = resume.lower()
+
+    sections = {
+        "Contact Information": ["email", "phone", "linkedin"],
+        "Professional Summary": ["summary", "objective", "profile"],
+        "Education": ["education", "university", "college", "school"],
+        "Experience or Projects": ["experience", "projects", "employment"],
+        "Skills": ["skills", "technical skills"]
+    }
+
+    completed_sections = []
+
+    for section, keywords in sections.items():
+        if any(contains_term(resume_lower, word) for word in keywords):
+            completed_sections.append(section)
+
+    score = (len(completed_sections) / len(sections)) * 100
+
+    return score, completed_sections
 
     skill_tips = {
         "Python": "Build a small Python project and add it to your portfolio.",
