@@ -308,6 +308,17 @@ if st.button("Analyze My Resume", type="primary", key="analyze_button"):
 
         st.divider()
         st.header("📊 Your Analysis Results")
+quality_score, completed_sections = calculate_resume_quality(resume)
+
+st.metric(
+    "Resume Quality Score",
+    f"{quality_score:.1f}%"
+)
+
+st.write("Detected Resume Sections:")
+
+for section in completed_sections:
+    st.success(f"✓ {section}")
 
         metric1, metric2, metric3 = st.columns(3)
 
