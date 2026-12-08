@@ -371,7 +371,7 @@ with result2:
         # -------------------------
 
 st.divider()
-        st.subheader("💡 Resume Improvement Suggestions")
+st.subheader("💡 Resume Improvement Suggestions")
 
         recommendations = generate_recommendations(missing)
 
