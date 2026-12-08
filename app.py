@@ -344,7 +344,7 @@ st.divider()
         # SKILL ANALYSIS
         # -------------------------
 
-        st.subheader("Skill Breakdown")
+st.subheader("Skill Breakdown")
 
         result1, result2 = st.columns(2)
 
