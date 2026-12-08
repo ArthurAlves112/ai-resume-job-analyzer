@@ -170,7 +170,7 @@ resume_skills = []
 for skill, synonyms in skill_synonyms.items():
     if any(word in resume_lower for word in synonyms):
         resume_skills.append(skill)
-        ]
+        
 
         job_skills = []
 
