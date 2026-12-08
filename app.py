@@ -165,18 +165,23 @@ if st.button("Analyze My Resume", type="primary"):
 
        # Find skills using their synonyms
 
-resume_skills = []
 
-for skill, synonyms in skill_synonyms.items():
-    if any(word in resume_lower for word in synonyms):
-        resume_skills.append(skill)
-        
+        resume_lower = resume.lower()
+        job_lower = job_description.lower()
+
+        # Find skills using their synonyms
+        resume_skills = []
+
+        for skill, synonyms in skill_synonyms.items():
+            if any(word in resume_lower for word in synonyms):
+                resume_skills.append(skill)
 
         job_skills = []
 
-for skill, synonyms in skill_synonyms.items():
-    if any(word in job_lower for word in synonyms):
-        job_skills.append(skill)
+        for skill, synonyms in skill_synonyms.items():
+            if any(word in job_lower for word in synonyms):
+                job_skills.append(skill)
+
 
         matching = [
             skill for skill in job_skills
