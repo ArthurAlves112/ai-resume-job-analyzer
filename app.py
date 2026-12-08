@@ -147,11 +147,7 @@ skill_synonyms = {
     "Java": ["java", "java programming"],
     "Artificial Intelligence": ["artificial intelligence", "ai"]
 }
-def contains_term(text, term):
-    pattern = rf"(?<!\w){re.escape(term)}(?!\w)"
-    return re.search(pattern, text) is not None
-    def generate_recommendations(missing_skills):
-
+def generate_recommendations(missing_skills):
     recommendations = []
 
     for skill in missing_skills:
