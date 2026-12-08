@@ -306,39 +306,42 @@ if st.button("Analyze My Resume", type="primary", key="analyze_button"):
         # RESULTS DASHBOARD
         # -------------------------
 
+
         st.divider()
         st.header("📊 Your Analysis Results")
-quality_score, completed_sections = calculate_resume_quality(resume)
 
-st.metric(
-    "Resume Quality Score",
-    f"{quality_score:.1f}%"
-)
+        quality_score, completed_sections = calculate_resume_quality(resume)
 
-st.write("Detected Resume Sections:")
+        st.metric(
+            "Resume Quality Score",
+            f"{quality_score:.1f}%"
+        )
 
-for section in completed_sections:
-    st.success(f"✓ {section}")
+        st.write("Detected Resume Sections:")
 
-metric1, metric2, metric3 = st.columns(3)
+        for section in completed_sections:
+            st.success(f"✓ {section}")
 
-with metric1:
+        metric1, metric2, metric3 = st.columns(3)
+
+        with metric1:
             st.metric("Match Score", f"{score:.1f}%")
 
-with metric2:
+        with metric2:
             st.metric("Matching Skills", len(matching))
 
-with metric3:
+        with metric3:
             st.metric("Skills to Develop", len(missing))
 
-st.progress(score / 100)
+        st.progress(score / 100)
 
-st.caption(
+        st.caption(
             "This score measures keyword coverage of the skills "
             "in our current database. It does not predict hiring chances."
         )
 
-st.divider()
+        st.divider()
+
 
         # -------------------------
         # SKILL ANALYSIS
