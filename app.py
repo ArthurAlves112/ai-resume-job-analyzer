@@ -322,7 +322,7 @@ for section in completed_sections:
 
 metric1, metric2, metric3 = st.columns(3)
 
-        with metric1:
+with metric1:
             st.metric("Match Score", f"{score:.1f}%")
 
         with metric2:
