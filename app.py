@@ -267,24 +267,19 @@ if st.button("Analyze My Resume", type="primary"):
         # RECOMMENDATIONS
         # -------------------------
 
+        
         st.divider()
-        st.subheader("💡 Recommendations")
+        st.subheader("💡 Resume Improvement Suggestions")
 
-        if missing:
-            st.write(
-                "Consider learning or gaining experience with "
-                "these skills if they are relevant to your career goals:"
-            )
+        recommendations = generate_recommendations(missing)
 
-            for skill in missing:
-                st.write(f"• Explore opportunities to develop {skill}.")
-
+        if recommendations:
+            for recommendation in recommendations:
+                st.info(recommendation)
         else:
             st.success(
-                "Your resume includes all the skills detected "
-                "in this job description."
+                "Your resume includes all detected job skills!"
             )
-
         st.info(
             "Always review the results yourself. The analyzer uses "
             "basic keyword matching and may miss related skills."
