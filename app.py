@@ -186,7 +186,24 @@ def generate_recommendations(missing_skills):
 # -------------------------
 # ANALYZE BUTTON
 # -------------------------
+resume = resume_text
 
+if uploaded_file is not None:
+    pdf_reader = PdfReader(uploaded_file)
+
+    extracted_text = "\n".join(
+        page.extract_text() or ""
+        for page in pdf_reader.pages
+    )
+
+    if extracted_text.strip():
+        resume = extracted_text
+        st.success("PDF uploaded and text extracted successfully!")
+    else:
+        st.warning(
+            "Couldn't extract text from this PDF. "
+            "Try another PDF or paste your resume manually."
+        )
 if st.button("Analyze My Resume", type="primary"):
 
     if not resume.strip() or not job_description.strip():
