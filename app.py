@@ -373,7 +373,7 @@ with result2:
 st.divider()
 st.subheader("💡 Resume Improvement Suggestions")
 
-        recommendations = generate_recommendations(missing)
+recommendations = generate_recommendations(missing)
 
         if recommendations:
             for recommendation in recommendations:
