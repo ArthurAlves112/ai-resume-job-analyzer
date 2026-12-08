@@ -381,7 +381,7 @@ if recommendations:
 else:
             st.success("Your resume includes all detected job skills!")
 
-        st.info(
+st.info(
             "Always review the results yourself. The analyzer uses "
             "basic keyword matching and may miss related skills."
         )
