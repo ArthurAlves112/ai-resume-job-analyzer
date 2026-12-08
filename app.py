@@ -346,7 +346,7 @@ st.divider()
 
 st.subheader("Skill Breakdown")
 
-        result1, result2 = st.columns(2)
+result1, result2 = st.columns(2)
 
         with result1:
             st.markdown("### ✅ Matching Skills")
