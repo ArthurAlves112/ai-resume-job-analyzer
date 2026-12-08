@@ -147,7 +147,9 @@ skill_synonyms = {
     "Java": ["java", "java programming"],
     "Artificial Intelligence": ["artificial intelligence", "ai"]
 }
-
+def contains_term(text, term):
+    pattern = rf"(?<!\w){re.escape(term)}(?!\w)"
+    return re.search(pattern, text) is not None
 # -------------------------
 # ANALYZE BUTTON
 # -------------------------
@@ -173,13 +175,13 @@ if st.button("Analyze My Resume", type="primary"):
         resume_skills = []
 
         for skill, synonyms in skill_synonyms.items():
-            if any(word in resume_lower for word in synonyms):
+            if any(contains_term(resume_lower, word) for word in synonyms):
                 resume_skills.append(skill)
 
         job_skills = []
 
         for skill, synonyms in skill_synonyms.items():
-            if any(word in job_lower for word in synonyms):
+            if any(contains_term(job_lower, word) for word in synonyms):
                 job_skills.append(skill)
 
 
