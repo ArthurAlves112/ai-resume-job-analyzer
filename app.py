@@ -325,10 +325,10 @@ metric1, metric2, metric3 = st.columns(3)
 with metric1:
             st.metric("Match Score", f"{score:.1f}%")
 
-        with metric2:
+with metric2:
             st.metric("Matching Skills", len(matching))
 
-        with metric3:
+with metric3:
             st.metric("Skills to Develop", len(missing))
 
         st.progress(score / 100)
