@@ -338,7 +338,7 @@ st.caption(
             "in our current database. It does not predict hiring chances."
         )
 
-        st.divider()
+st.divider()
 
         # -------------------------
         # SKILL ANALYSIS
