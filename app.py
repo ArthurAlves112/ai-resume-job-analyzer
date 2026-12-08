@@ -357,7 +357,7 @@ with result1:
             else:
                 st.info("No matching skills found.")
 
-        with result2:
+with result2:
             st.markdown("### 🎯 Skills to Develop")
 
             if missing:
