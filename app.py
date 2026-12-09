@@ -347,11 +347,11 @@ if st.button("Analyze My Resume", type="primary", key="analyze_button"):
         # SKILL ANALYSIS
         # -------------------------
 
-st.subheader("Skill Breakdown")
+        st.subheader("Skill Breakdown")
 
-result1, result2 = st.columns(2)
+        result1, result2 = st.columns(2)
 
-with result1:
+        with result1:
             st.markdown("### ✅ Matching Skills")
 
             if matching:
@@ -360,7 +360,7 @@ with result1:
             else:
                 st.info("No matching skills found.")
 
-with result2:
+        with result2:
             st.markdown("### 🎯 Skills to Develop")
 
             if missing:
@@ -373,18 +373,18 @@ with result2:
         # RECOMMENDATIONS
         # -------------------------
 
-st.divider()
-st.subheader("💡 Resume Improvement Suggestions")
+        st.divider()
+        st.subheader("💡 Resume Improvement Suggestions")
 
-recommendations = generate_recommendations(missing)
+        recommendations = generate_recommendations(missing)
 
-if recommendations:
+        if recommendations:
             for recommendation in recommendations:
                 st.info(recommendation)
-else:
+        else:
             st.success("Your resume includes all detected job skills!")
 
-st.info(
+        st.info(
             "Always review the results yourself. The analyzer uses "
             "basic keyword matching and may miss related skills."
         )
