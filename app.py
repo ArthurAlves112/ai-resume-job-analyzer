@@ -1,7 +1,6 @@
 import streamlit as st
 import re
 from pypdf import PdfReader
-import anthropic
 
 def contains_term(text, term):
     pattern = rf"(?<!\w){re.escape(term)}(?!\w)"
