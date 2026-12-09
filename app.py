@@ -9,6 +9,59 @@ def contains_term(text, term):
 
 def generate_recommendations(missing_skills):
     recommendations = []
+
+def generate_smart_feedback(resume):
+    feedback = []
+    resume_lower = resume.lower()
+
+    weak_phrases = [
+        "helped with",
+        "responsible for",
+        "worked on",
+        "did tasks",
+        "assisted with"
+    ]
+
+    strong_verbs = [
+        "created",
+        "developed",
+        "managed",
+        "designed",
+        "implemented",
+        "analyzed",
+        "improved",
+        "organized",
+        "built",
+        "led"
+    ]
+
+    for phrase in weak_phrases:
+        if phrase in resume_lower:
+            feedback.append(
+                f"Consider replacing '{phrase}' with a stronger "
+                "action verb that describes what you actually did."
+            )
+
+    if not re.search(r"\d+%|\$\d+|\b\d+\b", resume):
+        feedback.append(
+            "Consider adding measurable results where possible, "
+            "such as percentages, project sizes, or time saved."
+        )
+
+    if not any(verb in resume_lower for verb in strong_verbs):
+        feedback.append(
+            "Try starting bullet points with strong action verbs "
+            "such as Developed, Created, or Analyzed."
+        )
+
+    if not feedback:
+        feedback.append(
+            "Your resume passed these basic writing checks. "
+            "Review it for clarity and accuracy before applying."
+        )
+
+    return feedback
+
 def calculate_resume_quality(resume):
     resume_lower = resume.lower()
 
