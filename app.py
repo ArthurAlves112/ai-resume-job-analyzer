@@ -374,6 +374,14 @@ if st.button("Analyze My Resume", type="primary", key="analyze_button"):
         for section in completed_sections:
             st.success(f"✓ {section}")
 
+        st.divider()
+        st.subheader("🧠 Smart Resume Feedback")
+
+        smart_feedback = generate_smart_feedback(resume)
+
+        for suggestion in smart_feedback:
+            st.info(suggestion)
+
         metric1, metric2, metric3 = st.columns(3)
 
         with metric1:
