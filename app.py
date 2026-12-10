@@ -9,7 +9,25 @@ def contains_term(text, term):
 
 def generate_recommendations(missing_skills):
     recommendations = []
+def suggest_bullet_improvements(resume):
+    suggestions = {
+        "helped with projects": "Describe your specific contribution to each project.",
+        "worked on python assignments": "Explain what you built using Python.",
+        "responsible for data analysis": "Describe the data you analyzed and the methods you used.",
+        "assisted with": "Explain exactly what you contributed.",
+        "responsible for": "Describe the specific task or responsibility you handled.",
+        "worked on": "Explain what you created, improved, or completed."
+    }
 
+    improvements = []
+
+    resume_lower = resume.lower()
+
+    for phrase, suggestion in suggestions.items():
+        if phrase in resume_lower:
+            improvements.append((phrase, suggestion))
+
+    return improvements
 def generate_smart_feedback(resume):
     feedback = []
     resume_lower = resume.lower()
