@@ -399,7 +399,17 @@ if st.button("Analyze My Resume", type="primary", key="analyze_button"):
 
         for suggestion in smart_feedback:
             st.info(suggestion)
+        st.divider()
+        st.subheader("✍️ Bullet-Point Improvement Suggestions")
 
+        bullet_suggestions = suggest_bullet_improvements(resume)
+
+        if bullet_suggestions:
+            for original, suggestion in bullet_suggestions:
+                st.markdown(f"**Current wording:** {original}")
+                st.info(f"Suggested direction: {suggestion}")
+        else:
+            st.success("No common weak phrases detected.")
         metric1, metric2, metric3 = st.columns(3)
 
         with metric1:
