@@ -9,6 +9,28 @@ def contains_term(text, term):
 
 def generate_recommendations(missing_skills):
     recommendations = []
+
+    skill_tips = {
+        "Python": "Build a small Python project and add it to your portfolio.",
+        "Machine Learning": "Complete a beginner machine learning project.",
+        "SQL": "Practice writing SQL queries using sample databases.",
+        "Communication": "Highlight presentations or collaborative work.",
+        "Problem Solving": "Describe a challenge you solved in a project.",
+        "Teamwork": "Include examples of successful group projects.",
+        "Data Analysis": "Show how you analyzed data and explained results.",
+        "Excel": "Practice spreadsheets, formulas, and data organization.",
+        "Java": "Build a small Java application.",
+        "Artificial Intelligence": "Create a beginner AI project and explain how it works."
+    }
+
+    for skill in missing_skills:
+        tip = skill_tips.get(
+            skill,
+            f"Add relevant examples of your {skill} experience."
+        )
+        recommendations.append(tip)
+
+    return recommendations
 def suggest_bullet_improvements(resume):
     suggestions = {
         "helped with projects": "Describe your specific contribution to each project.",
