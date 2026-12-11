@@ -2,6 +2,11 @@ import streamlit as st
 import re
 from pypdf import PdfReader
 
+st.set_page_config(
+    page_title="AI Resume Analyzer",
+    page_icon="📄",
+    layout="wide"
+)
 def contains_term(text, term):
     pattern = rf"(?<!\w){re.escape(term)}(?!\w)"
     return re.search(pattern, text) is not None
@@ -265,11 +270,11 @@ with st.sidebar:
 # MAIN DASHBOARD
 # -------------------------
 
-st.title("Resume & Job Match Analyzer")
+st.title("📄 AI Resume & Job Match Analyzer")
 
-st.write(
-    "Discover how well your resume matches a job "
-    "description and identify skills you can improve."
+st.caption(
+    "Analyze your resume, identify skill gaps, "
+    "and discover ways to improve your career opportunities."
 )
 
 st.divider()
