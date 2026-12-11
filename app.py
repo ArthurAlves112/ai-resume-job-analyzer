@@ -508,3 +508,9 @@ if st.button("Analyze My Resume", type="primary", key="analyze_button"):
             "Always review the results yourself. The analyzer uses "
             "basic keyword matching and may miss related skills."
         )
+st.divider()
+
+st.caption(
+    "📄 AI Resume & Job Match Analyzer | "
+    "Built with Python and Streamlit"
+)
