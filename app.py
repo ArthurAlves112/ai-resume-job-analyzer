@@ -500,8 +500,14 @@ if st.button("Analyze My Resume", type="primary", key="analyze_button"):
 
         smart_feedback = generate_smart_feedback(resume)
 
-        for suggestion in smart_feedback:
-            st.info(suggestion)
+        if smart_feedback:
+            with st.container(border=True):
+                st.write("**Areas to Improve**")
+
+                for suggestion in smart_feedback:
+                    st.markdown(f"💡 {suggestion}")
+        else:
+            st.success("Your resume passed these basic writing checks!")
         st.divider()
         st.subheader("✍️ Bullet-Point Improvement Suggestions")
 
