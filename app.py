@@ -469,10 +469,26 @@ if st.button("Analyze My Resume", type="primary", key="analyze_button"):
 
         quality_score, completed_sections = calculate_resume_quality(resume)
 
+        st.subheader("📄 Resume Quality")
+
+quality_col1, quality_col2 = st.columns([1, 2])
+
+with quality_col1:
+    with st.container(border=True):
         st.metric(
             "Resume Quality Score",
-            f"{quality_score:.1f}%"
+            f"{quality_score:.1f}%",
+            help="Based on the five resume sections detected."
         )
+
+with quality_col2:
+    with st.container(border=True):
+        st.write("**Detected Resume Sections**")
+
+        for section in completed_sections:
+            st.success(f"✓ {section}")
+
+st.progress(quality_score / 100)
 
         st.write("Detected Resume Sections:")
 
