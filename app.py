@@ -359,7 +359,6 @@ job_description = st.text_area(
     placeholder="Paste the job requirements here...",
     key="job_input"
 )
-
 st.write("")
 
 # -------------------------
