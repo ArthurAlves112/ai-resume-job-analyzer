@@ -336,12 +336,30 @@ Responsibilities:
 Analyze data, develop software projects, collaborate with team members, and solve technical problems.
 """
 
-st.subheader("🚀 Try a Sample Demo")
-st.caption("Click below to automatically fill in a sample resume and job description.")
+st.divider()
 
-if st.button("Load Sample Demo", key="load_sample_demo"):
-    st.session_state["resume_input"] = sample_resume
-    st.session_state["job_input"] = sample_job_description
+with st.container(border=True):
+    st.subheader("🚀 New Here? Try the Live Demo!")
+
+    st.write(
+        "Don't have a resume ready? No problem! "
+        "Load our sample resume and job description "
+        "to see how the analyzer works."
+    )
+
+    if st.button(
+        "✨ Try Sample Demo",
+        type="primary",
+        key="load_sample_demo"
+    ):
+        st.session_state["resume_input"] = sample_resume
+        st.session_state["job_input"] = sample_job_description
+
+        st.success(
+            "Sample loaded! Scroll down and click Analyze My Resume."
+        )
+
+st.divider()
 bottom_left, bottom_right = st.columns(2)
 
 with bottom_left:
