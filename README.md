@@ -50,7 +50,7 @@ These scores are basic indicators and do not predict hiring decisions.
 Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/ArthurAlves112/ai-resume-job-analyzer.gitL
 ```
 
 Open the project folder:
