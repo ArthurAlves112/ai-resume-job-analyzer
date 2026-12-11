@@ -300,7 +300,49 @@ with top_right:
         "Copy the job posting from the website and paste it below. "
         "Include the requirements and skills sections."
     )
+sample_resume = """Jordan Rivera
+jordan.rivera@email.com
+555-123-4567
 
+PROFESSIONAL SUMMARY
+Motivated beginner developer with experience in Python, Excel, and data analysis. Strong communication and problem-solving skills.
+
+EDUCATION
+High School Diploma
+
+PROJECTS
+AI Resume Analyzer
+- Developed a Python application using Streamlit.
+- Analyzed resume information and compared skills against job descriptions.
+- Improved data organization and created user-friendly results.
+
+SKILLS
+Python, Excel, Communication, Teamwork, Problem Solving, Data Analysis
+"""
+
+sample_job_description = """We are looking for an entry-level developer.
+
+Required Skills:
+Python
+SQL
+Machine Learning
+Excel
+Communication
+Teamwork
+Problem Solving
+Data Analysis
+Artificial Intelligence
+
+Responsibilities:
+Analyze data, develop software projects, collaborate with team members, and solve technical problems.
+"""
+
+st.subheader("🚀 Try a Sample Demo")
+st.caption("Click below to automatically fill in a sample resume and job description.")
+
+if st.button("Load Sample Demo", key="load_sample_demo"):
+    st.session_state["resume_input"] = sample_resume
+    st.session_state["job_input"] = sample_job_description
 bottom_left, bottom_right = st.columns(2)
 
 with bottom_left:
