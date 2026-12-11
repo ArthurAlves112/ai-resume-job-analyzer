@@ -56,19 +56,19 @@ git clone https://github.com/ArthurAlves112/ai-resume-job-analyzer.git
 Open the project folder:
 
 ```bash
-git clone https://github.com/ArthurAlves112/ai-resume-job-analyzer.git
+cd ai-resume-job-analyzer
 ```
 
 Install the dependencies:
 
 ```bash
-git clone https://github.com/ArthurAlves112/ai-resume-job-analyzer.git
+pip install -r requirements.txt
 ```
 
 Start the application:
 
 ```bash
-git clone https://github.com/ArthurAlves112/ai-resume-job-analyzer.git
+streamlit run app.py
 ```
 
 ## ⚠️ Limitations
