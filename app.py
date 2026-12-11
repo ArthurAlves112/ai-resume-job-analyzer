@@ -437,16 +437,30 @@ if st.button("Analyze My Resume", type="primary", key="analyze_button"):
                 st.info(f"Suggested direction: {suggestion}")
         else:
             st.success("No common weak phrases detected.")
+                st.subheader("📊 Job Match Overview")
+
         metric1, metric2, metric3 = st.columns(3)
 
         with metric1:
-            st.metric("Match Score", f"{score:.1f}%")
+            with st.container(border=True):
+                st.metric(
+                    "🎯 Match Score",
+                    f"{score:.1f}%"
+                )
 
         with metric2:
-            st.metric("Matching Skills", len(matching))
+            with st.container(border=True):
+                st.metric(
+                    "✅ Matching Skills",
+                    len(matching)
+                )
 
         with metric3:
-            st.metric("Skills to Develop", len(missing))
+            with st.container(border=True):
+                st.metric(
+                    "📈 Skills to Develop",
+                    len(missing)
+                )
 
         st.progress(score / 100)
 
