@@ -358,7 +358,9 @@ with bottom_right:
         height=280,
         placeholder="Paste the job requirements here...",
         key="job_input"
-    )st.write("")
+    )
+
+st.write("")
 
 # -------------------------
 # SKILLS DATABASE
