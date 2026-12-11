@@ -346,20 +346,19 @@ if st.button("Load Sample Demo", key="load_sample_demo"):
 bottom_left, bottom_right = st.columns(2)
 
 with bottom_left:
-resume_text = st.text_area(
-    "Or paste your resume here",
-    height=280,
-    placeholder="Paste your resume content here...",
-    key="resume_input"
-)
+    resume_text = st.text_area(
+        "Or paste your resume here",
+        height=280,
+        placeholder="Paste your resume content here...",
+        key="resume_input"
+    )
 with bottom_right:
-job_description = st.text_area(
-    "Paste the job description",
-    height=280,
-    placeholder="Paste the job requirements here...",
-    key="job_input"
-)
-st.write("")
+    job_description = st.text_area(
+        "Paste the job description",
+        height=280,
+        placeholder="Paste the job requirements here...",
+        key="job_input"
+    )st.write("")
 
 # -------------------------
 # SKILLS DATABASE
