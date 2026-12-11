@@ -302,22 +302,21 @@ with top_right:
     )
 sample_resume = """Jordan Rivera
 jordan.rivera@email.com
-555-123-4567
 
 PROFESSIONAL SUMMARY
-Motivated beginner developer with experience in Python, Excel, and data analysis. Strong communication and problem-solving skills.
+Motivated beginner developer interested in technology and data analysis.
 
 EDUCATION
 High School Diploma
 
 PROJECTS
-AI Resume Analyzer
-- Developed a Python application using Streamlit.
-- Analyzed resume information and compared skills against job descriptions.
-- Improved data organization and created user-friendly results.
+- Worked on Python assignments.
+- Helped with projects.
+- Responsible for data analysis.
+- Assisted with organizing information.
 
 SKILLS
-Python, Excel, Communication, Teamwork, Problem Solving, Data Analysis
+Python, Excel, Communication, Teamwork
 """
 
 sample_job_description = """We are looking for an entry-level developer.
