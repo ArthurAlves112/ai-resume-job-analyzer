@@ -515,6 +515,10 @@ if st.button("Analyze My Resume", type="primary", key="analyze_button"):
             st.success("No common weak phrases detected.")
         st.subheader("📊 Job Match Overview")
 
+        st.progress(score / 100)
+
+        st.caption(f"Your resume matches {score:.1f}% of the detected job skills.")
+
         metric1, metric2, metric3 = st.columns(3)
 
         with metric1:
@@ -528,8 +532,6 @@ if st.button("Analyze My Resume", type="primary", key="analyze_button"):
         with metric3:
             with st.container(border=True):
                 st.metric("📈 Skills to Develop", len(missing))
-
-        st.progress(score / 100)
 
         st.caption(
             "This score measures keyword coverage of the skills "
