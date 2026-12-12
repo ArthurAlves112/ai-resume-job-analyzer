@@ -167,23 +167,6 @@ st.set_page_config(
 # -------------------------
 
 st.markdown("""
-/* Download Report Button Fix */
-div[data-testid="stDownloadButton"] button {
-    background-color: #2563eb !important;
-    color: #ffffff !important;
-    border: 1px solid #3b82f6 !important;
-    font-weight: 700 !important;
-}
-
-div[data-testid="stDownloadButton"] button p,
-div[data-testid="stDownloadButton"] button span {
-    color: #ffffff !important;
-}
-
-div[data-testid="stDownloadButton"] button:hover {
-    background-color: #1d4ed8 !important;
-    border-color: #1d4ed8 !important;
-}
 <style>
 .stApp {
     background-color: #0b1120;
@@ -260,8 +243,27 @@ div[data-testid="stMetric"] {
     background-color: #4f46e5;
     color: white;
 }
+
+/* Download Report Button Fix */
+div[data-testid="stDownloadButton"] button {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+    border: 1px solid #3b82f6 !important;
+    font-weight: 700 !important;
+}
+
+div[data-testid="stDownloadButton"] button p,
+div[data-testid="stDownloadButton"] button span {
+    color: #ffffff !important;
+}
+
+div[data-testid="stDownloadButton"] button:hover {
+    background-color: #1d4ed8 !important;
+    border-color: #1d4ed8 !important;
+}
 </style>
 """, unsafe_allow_html=True)
+
 
 # -------------------------
 # SIDEBAR
