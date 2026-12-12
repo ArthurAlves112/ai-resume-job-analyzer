@@ -401,8 +401,16 @@ with bottom_right:
         key="job_input"
     )
 
-st.write("")
+clear_col1, clear_col2 = st.columns(2)
 
+with clear_col1:
+    if st.button("🗑️ Clear All", key="clear_all"):
+        st.session_state["resume_input"] = ""
+        st.session_state["job_input"] = ""
+        st.session_state["clear_pdf"] = True
+        st.rerun()
+
+st.write("")
 # -------------------------
 # SKILLS DATABASE
 # -------------------------
