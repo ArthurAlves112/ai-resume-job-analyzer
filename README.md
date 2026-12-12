@@ -84,7 +84,3 @@ Built with Python and Streamlit to demonstrate practical programming, text proce
 
 - GitHub: [ArthurAlves112](https://github.com/ArthurAlves112)
 - Live Project: [AI Resume & Job Match Analyzer](https://ai-resume-job-analyzer-8brbgqwpwxmmx2r384grhu.streamlit.app/)
-
-## 👨‍💻 Developer
-
-Built with Python and Streamlit.
