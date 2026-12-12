@@ -23,4 +23,60 @@ An interactive resume analysis tool built with **Python and Streamlit**. Upload 
 - PyPDF
 - Regular Expressions (Regex)
 
-## ⚙️ How
+## ⚙️ How It Works
+
+1. Upload a PDF resume or paste resume text.
+2. Paste a job description.
+3. Click **Analyze My Resume**.
+4. Review the resume quality score and job match results.
+5. Review feedback and improvement suggestions.
+6. Download your analysis report.
+
+## 🧠 Skills Demonstrated
+
+- Python programming
+- Text processing
+- PDF text extraction
+- Keyword matching
+- Data analysis
+- Streamlit application development
+- User interface design
+
+## 💻 Run Locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/ArthurAlves112/ai-resume-job-analyzer.git
+```
+
+Open the project folder:
+
+```bash
+cd ai-resume-job-analyzer
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the application:
+
+```bash
+streamlit run app.py
+```
+
+## ⚠️ Limitations
+
+The analyzer uses a predefined skills database and keyword matching to calculate results. It does not use a generative AI model, and its match score does not predict hiring decisions.
+
+## 👨‍💻 Author
+
+**Arthur Alves**
+
+Built with Python and Streamlit to demonstrate practical programming, text processing, application development, and problem-solving skills.
+
+- GitHub: [ArthurAlves112](https://github.com/ArthurAlves112)
+- Live Project: [AI Resume & Job Match Analyzer](https://ai-resume-job-analyzer-8brbgqwpwxmmx2r384grhu.streamlit.app/)
