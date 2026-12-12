@@ -514,9 +514,13 @@ if st.button("Analyze My Resume", type="primary", key="analyze_button"):
         bullet_suggestions = suggest_bullet_improvements(resume)
 
         if bullet_suggestions:
-            for original, suggestion in bullet_suggestions:
-                st.markdown(f"**Current wording:** {original}")
-                st.info(f"Suggested direction: {suggestion}")
+            with st.container(border=True):
+                st.write("**Ways to Strengthen Your Resume**")
+
+                for original, suggestion in bullet_suggestions:
+                    st.markdown(f"**Current wording:** {original}")
+                    st.caption(f"💡 {suggestion}")
+                    st.divider()
         else:
             st.success("No common weak phrases detected.")
         st.subheader("📊 Job Match Overview")
