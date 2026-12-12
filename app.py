@@ -519,10 +519,12 @@ if st.button("Analyze My Resume", type="primary", key="analyze_button"):
 
                 for original, suggestion in bullet_suggestions:
                     st.markdown(f"**Current wording:** {original}")
-st.markdown(
-    f"<p style='color: #f8fafc;'>💡 {suggestion}</p>",
-    unsafe_allow_html=True
-)
+
+                    st.markdown(
+                        f"<p style='color: #f8fafc;'>💡 {suggestion}</p>",
+                        unsafe_allow_html=True
+                    )
+
                     st.divider()
         else:
             st.success("No common weak phrases detected.")
