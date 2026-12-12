@@ -1,6 +1,7 @@
 import streamlit as st
 import re
 from pypdf import PdfReader
+
 def clear_inputs():
     st.session_state["resume_input"] = ""
     st.session_state["job_input"] = ""
