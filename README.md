@@ -50,21 +50,10 @@ An interactive resume analysis tool built with **Python and Streamlit**. Upload 
 
 Clone the repository:
 
-```bash
 git clone https://github.com/ArthurAlves112/ai-resume-job-analyzer.git
-```
-
-Open the project folder:
-
-```bash
 cd ai-resume-job-analyzer
-```
-
-Install dependencies:
-
-```bash
 pip install -r requirements.txt
-```
+streamlit run app.py
 
 Run the application:
 
