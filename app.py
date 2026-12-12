@@ -596,7 +596,62 @@ if st.button("Analyze My Resume", type="primary", key="analyze_button"):
                 st.info(recommendation)
         else:
             st.success("Your resume includes all detected job skills!")
+        st.divider()
+        st.subheader("📥 Download Your Analysis Report")
 
+        report_lines = [
+            "AI RESUME & JOB MATCH ANALYSIS REPORT",
+            "",
+            f"Resume Quality Score: {quality_score:.1f}%",
+            f"Job Match Score: {score:.1f}%",
+            f"Matching Skills: {len(matching)}",
+            f"Skills to Develop: {len(missing)}",
+            "",
+            "DETECTED RESUME SECTIONS:"
+        ]
+
+        for section in completed_sections:
+            report_lines.append(f"- {section}")
+
+        report_lines.append("")
+        report_lines.append("MATCHING SKILLS:")
+
+        for skill in matching:
+            report_lines.append(f"- {skill}")
+
+        report_lines.append("")
+        report_lines.append("SKILLS TO DEVELOP:")
+
+        for skill in missing:
+            report_lines.append(f"- {skill}")
+
+        report_lines.append("")
+        report_lines.append("SMART RESUME FEEDBACK:")
+
+        for suggestion in smart_feedback:
+            report_lines.append(f"- {suggestion}")
+
+        report_lines.append("")
+        report_lines.append("BULLET-POINT IMPROVEMENTS:")
+
+        for original, suggestion in bullet_suggestions:
+            report_lines.append(f"- {original}: {suggestion}")
+
+        report_lines.append("")
+        report_lines.append("RECOMMENDATIONS:")
+
+        for recommendation in recommendations:
+            report_lines.append(f"- {recommendation}")
+
+        report_text = "\n".join(report_lines)
+
+        st.download_button(
+            label="📥 Download Analysis Report",
+            data=report_text,
+            file_name="resume_analysis_report.txt",
+            mime="text/plain",
+            key="download_report"
+        )
         st.info(
             "Always review the results yourself. The analyzer uses "
             "basic keyword matching and may miss related skills."
