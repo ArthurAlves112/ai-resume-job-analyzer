@@ -80,8 +80,10 @@ The analyzer uses a predefined skills database and keyword matching to calculate
 
 **Arthur Alves**
 
+Built with Python and Streamlit to demonstrate practical programming, text processing, application development, and problem-solving skills.
+
 - GitHub: [ArthurAlves112](https://github.com/ArthurAlves112)
-- Live Project: [AI Resume & Job Match Analyzer](https://ai-resume-job-analyzer-8brbgqwpwxmmx2r384grhu.streamlit.app/)demonstrate practical Python programming, text processing, application development, and problem-solving through a useful career-focused tool.
+- Live Project: [AI Resume & Job Match Analyzer](https://ai-resume-job-analyzer-8brbgqwpwxmmx2r384grhu.streamlit.app/)
 
 ## 👨‍💻 Developer
 
