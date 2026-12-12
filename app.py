@@ -490,10 +490,7 @@ if st.button("Analyze My Resume", type="primary", key="analyze_button"):
 
         st.progress(quality_score / 100)
 
-        st.write("Detected Resume Sections:")
 
-        for section in completed_sections:
-            st.success(f"✓ {section}")
 
         st.divider()
         st.subheader("🧠 Smart Resume Feedback")
