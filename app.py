@@ -307,10 +307,11 @@ top_left, top_right = st.columns(2)
 with top_left:
     st.subheader("📄 Your Resume")
 
-    uploaded_file = st.file_uploader(
-        "Upload your resume (PDF)",
-        type=["pdf"]
-    )
+uploaded_file = st.file_uploader(
+    "Upload your resume (PDF)",
+    type=["pdf"],
+    key="resume_pdf"
+)
 
 with top_right:
     st.subheader("💼 Job Description")
