@@ -314,7 +314,7 @@ with top_left:
 uploaded_file = st.file_uploader(
     "Upload your resume (PDF)",
     type=["pdf"],
-    key="resume_pdf"
+    key=f"resume_pdf_{st.session_state.get('resume_pdf_key', 0)}"
 )
 
 with top_right:
