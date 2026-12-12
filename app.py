@@ -5,7 +5,9 @@ from pypdf import PdfReader
 def clear_inputs():
     st.session_state["resume_input"] = ""
     st.session_state["job_input"] = ""
-    st.session_state["resume_pdf_key"] += 1
+    st.session_state["resume_pdf_key"] = (
+        st.session_state.get("resume_pdf_key", 0) + 1
+    )
 st.set_page_config(
     page_title="AI Resume Analyzer",
     page_icon="📄",
