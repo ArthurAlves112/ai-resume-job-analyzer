@@ -67,7 +67,6 @@ Run the application:
 ```bash
 streamlit run app.py
 ```
-
 ## ⚠️ Limitations
 
 The analyzer uses a predefined skills database and keyword matching to calculate results. It does not use a generative AI model, and its match score does not predict hiring decisions.
