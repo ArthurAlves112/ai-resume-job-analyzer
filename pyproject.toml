@@ -1,0 +1,29 @@
+[project]
+name = "resumeai"
+version = "3.0.0"
+description = "Private, explainable resume analysis and optimization that runs entirely on free, local tools."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S", "SIM", "RUF"]
+ignore = [
+  "E501",    # long tables of data and messages read better unwrapped
+  "RUF001",  # typographic characters are intentional: we parse them
+  "RUF003",
+  "SIM905",  # word lists are clearer as text
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106", "RUF012"]
+
+[tool.coverage.run]
+source = ["resumeai"]

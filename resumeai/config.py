@@ -1,0 +1,14 @@
+"""Limits shared across the engine. Scoring weights live next to the code that uses them."""
+
+APP_NAME = "ResumeAI"
+VERSION = "3.0.0"
+
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+MAX_PAGES = 15
+MAX_TEXT_CHARS = 60_000
+MAX_DOCX_UNCOMPRESSED_BYTES = 60 * 1024 * 1024
+MIN_RESUME_WORDS = 40
+MIN_JOB_WORDS = 15
+MAX_BATCH_FILES = 15
+MAX_VERSIONS = 30
+MAX_WORKSPACE_BYTES = 8 * 1024 * 1024

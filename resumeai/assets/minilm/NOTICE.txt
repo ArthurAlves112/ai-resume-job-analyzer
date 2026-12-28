@@ -1,0 +1,8 @@
+The files in this folder are an 8-bit quantized ONNX build of
+sentence-transformers/all-MiniLM-L6-v2, licensed under Apache License 2.0
+(https://www.apache.org/licenses/LICENSE-2.0).
+
+Source: https://chroma-onnx-models.s3.amazonaws.com/all-MiniLM-L6-v2/onnx.tar.gz
+Source archive SHA-256: 913d7300ceae3b2dbc2c50d1de4baacab4be7b9380491c27fab7418616a16ec3
+Modification: weights quantized to signed 8-bit integers with
+  onnxruntime.quantization.quantize_dynamic(model, output, weight_type=QuantType.QInt8)
