@@ -168,7 +168,7 @@ def rewrite_bullet(bullet: str, section: str = "experience", used: Counter[str] 
         changes.insert(0, opening_change)
     text = _capitalize(text)
     if text != original and not changes:
-        changes.append("Capitalised the first word")
+        changes.append("Capitalized the first word")
     if violations(original, text):  # never show an unfaithful rewrite
         text, changes = original, []
 
@@ -184,7 +184,9 @@ def rewrite_bullet(bullet: str, section: str = "experience", used: Counter[str] 
         prompts.append("What was it for, and how did you do it?")
 
     weak = any(contains_phrase(original, p) for p in WEAK_PHRASES)
-    ideas = verb_ideas(original, used) if weak or not starts_strong(original) else []
+    # Once the rewrite opens with a real action verb there is nothing left to suggest.
+    settled = starts_strong(text) and not text.startswith(("Supported", "Contributed"))
+    ideas = [] if settled or not (weak or not starts_strong(original)) else verb_ideas(original, used)
     return BulletReview(original, text, section, changes, prompts, ideas)
 
 

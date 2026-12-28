@@ -53,7 +53,7 @@ def _parsing_checks(r: ParsedResume) -> list[Check]:
     if not layout.measurable:
         return []
     checks = [
-        _check("columns", "Single-column layout", PARSING, 8, 0 if layout.multi_column else 1,
+        _check("columns", "Single-column layout", PARSING, 10, 0 if layout.multi_column else 1,
                "Text is arranged in side-by-side columns." if layout.multi_column
                else "Text flows in one column.",
                "Move sidebar content into the main flow. Simple parsers read straight across "
@@ -117,16 +117,16 @@ def _structure_checks(r: ParsedResume) -> list[Check]:
                "Add a LinkedIn, GitHub or portfolio link."),
         _check("sections", "Core sections present", STRUCTURE, 12, 1 - len(absent) / 3,
                "Experience or projects, education and skills all have content." if not absent
-               else "Missing or not recognised: " + ", ".join(absent) + ".",
+               else "Missing or not recognized: " + ", ".join(absent) + ".",
                "Add the missing sections under conventional headings, each on its own line."),
         _check("headings", "Conventional headings", STRUCTURE, 3, 0.4 if creative else 1,
                "Unusual headings: " + ", ".join(creative) + "." if creative
                else "Section headings use conventional names." if len(r.sections) > 1
-               else "No section headings were recognised.",
+               else "No section headings were recognized.",
                "Rename to standard titles such as Experience, Education and Skills.")
         if len(r.sections) > 1 else
         _check("headings", "Conventional headings", STRUCTURE, 3, 0,
-               "No section headings were recognised.",
+               "No section headings were recognized.",
                "Put standard headings such as Experience, Education and Skills on their own lines."),
         _check("summary", "Summary section", STRUCTURE, 3, r.has("summary"),
                "A summary section is present." if r.has("summary") else "No summary section found.",
@@ -164,7 +164,7 @@ def _content_checks(r: ParsedResume) -> list[Check]:
                "Aim for about 4 in 10. Add real figures only: volume, time saved, accuracy, team size.",
                [b for b in bullets if b not in measured]),
         _check("verbs", "Strong opening verbs", CONTENT, 10, (n - len(weak_start)) / n / 0.8,
-               f"{n - len(weak_start)} of {n} statements open with a recognised action verb.",
+               f"{n - len(weak_start)} of {n} statements open with a recognized action verb.",
                "Start each bullet with what you did: Built, Analyzed, Led, Reduced.", weak_start),
         _check("weak", "No weak phrasing", CONTENT, 8, 1 - 1.5 * len(weak) / n,
                f"{len(weak)} statement(s) use weak phrases such as 'responsible for'." if weak
@@ -190,7 +190,7 @@ def _readability_checks(r: ParsedResume) -> list[Check]:
     else:
         length = max(0.0, 1 - (words - 1000) / 1000)
     checks = [
-        _check("length", "Overall length", READABILITY, 6, length,
+        _check("length", "Overall length", READABILITY, 10, length,
                f"{words} words" + (f" on {r.layout.pages} page(s)." if r.layout.pages else "."),
                "Most resumes work best at 300 to 1,000 words (one to two pages). "
                + ("Add detail on your projects and results." if words < 300 else "Trim older or less relevant content."))
@@ -266,6 +266,7 @@ def comparable_scores(before: ATSReport, after: ATSReport) -> tuple[float, float
 
 def headline(score: float) -> tuple[str, str]:
     """Plain-language band for a readiness score, plus the status colour to use."""
+    score = round(score)  # so the band always agrees with the number on screen
     if score >= 85:
         return "Strong", "good"
     if score >= 70:
@@ -276,7 +277,7 @@ def headline(score: float) -> tuple[str, str]:
 
 
 def writing_feedback(resume: ParsedResume) -> list[str]:
-    """Short, prioritised feedback in sentences (kept from the original app)."""
+    """Short, prioritized feedback in sentences (kept from the original app)."""
     report = analyze(resume)
     lines = [f"{c.label}: {c.fix}" for c in report.issues() if c.fix]
     return lines or [

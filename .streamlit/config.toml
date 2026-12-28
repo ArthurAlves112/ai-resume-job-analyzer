@@ -1,0 +1,38 @@
+[server]
+maxUploadSize = 10
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+showErrorDetails = "none"
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#1b64be"
+backgroundColor = "#f5f7fa"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#17202f"
+linkColor = "#1b64be"
+borderColor = "#d9e0ea"
+showWidgetBorder = true
+baseRadius = "10px"
+font = "InstrumentSans, 'Segoe UI', Helvetica, Arial, sans-serif"
+headingFont = "InstrumentSans, 'Segoe UI', Helvetica, Arial, sans-serif"
+headingFontWeights = [650, 650, 620, 620, 600, 600]
+headingFontSizes = ["2rem", "1.4rem", "1.12rem", "1rem", "0.95rem", "0.9rem"]
+
+[[theme.fontFaces]]
+family = "InstrumentSans"
+url = "app/static/instrument-sans.woff2"
+weight = "400 700"
+style = "normal"
+
+[theme.sidebar]
+backgroundColor = "#111a2c"
+secondaryBackgroundColor = "#1c2740"
+textColor = "#e4e9f2"
+primaryColor = "#6aabf1"
+borderColor = "#2b3854"

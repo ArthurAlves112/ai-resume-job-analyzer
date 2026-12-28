@@ -18,6 +18,7 @@ from resumeai.errors import InvalidFileError, ResumeAIError
 from resumeai.matching.engine import resume_skills
 from resumeai.models import LayoutSignals
 from resumeai.parsing.loader import build_resume
+from resumeai.parsing.text import is_bullet, strip_bullet
 from resumeai.pipeline import Analysis, run_analysis
 
 _FORMAT = "resumeai-workspace"
@@ -111,6 +112,16 @@ class Workspace:
         return len(loaded)
 
 
+def _comparable_lines(analysis: Analysis) -> list[str]:
+    """Lines without cosmetic differences such as bullet style or heading case."""
+    lines = []
+    for section in analysis.resume.sections:
+        if section.title:
+            lines.append(section.title.upper())
+        lines += [f"• {strip_bullet(line)}" if is_bullet(line) else line for line in section.lines]
+    return lines
+
+
 def compare(before: Analysis, after: Analysis) -> Comparison:
     old_skills, new_skills = resume_skills(before.resume), resume_skills(after.resume)
     explicit_old = {s for s, e in old_skills.items() if not e.inferred_from}
@@ -120,7 +131,7 @@ def compare(before: Analysis, after: Analysis) -> Comparison:
     same_job = before.job and after.job and before.job.text == after.job.text
     diff = [
         (line[0], line[2:])
-        for line in difflib.ndiff(before.resume.text.split("\n"), after.resume.text.split("\n"))
+        for line in difflib.ndiff(_comparable_lines(before), _comparable_lines(after))
         if line[0] in "+- " and line[2:].strip()
     ]
     return Comparison(

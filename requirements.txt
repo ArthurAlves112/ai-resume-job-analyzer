@@ -1,8 +1,8 @@
 # Runtime dependencies. Ranges (not exact pins) let Streamlit Community Cloud pick
 # builds that match its Python version; the upper bounds block breaking releases.
-streamlit>=1.50,<2
+streamlit>=1.56,<2
 plotly>=6.0,<8
-numpy>=1.26,<3
+numpy>=2.0,<3
 onnxruntime>=1.20,<2
 pdfplumber>=0.11.4,<0.12
 pypdf>=5.0,<8

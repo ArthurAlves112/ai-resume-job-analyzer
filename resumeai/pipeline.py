@@ -56,7 +56,7 @@ class BatchRow:
 
 
 def run_batch(files: list[tuple[str, bytes]], job: JobProfile | None = None) -> list[BatchRow]:
-    """Analyse many files; one bad file never stops the rest."""
+    """Analyze many files; one bad file never stops the rest."""
     rows = []
     for filename, data in files:
         try:

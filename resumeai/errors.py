@@ -14,4 +14,4 @@ class NoTextError(ResumeAIError):
 
 
 class InvalidInputError(ResumeAIError):
-    """Pasted text is empty, too short or too long to analyse."""
+    """Pasted text is empty, too short or too long to analyze."""

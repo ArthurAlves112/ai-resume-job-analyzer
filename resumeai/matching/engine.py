@@ -165,7 +165,7 @@ def _match_requirements(
             status, evidence = ("strong", degree_line) if met else ("missing", "")
             reason = (
                 "Degree level found. Check the field of study yourself." if met
-                else "No matching degree level was recognised."
+                else "No matching degree level was recognized."
             )  # fmt: skip
         elif needed_years:
             enough = years is not None and years >= needed_years
@@ -229,7 +229,7 @@ def _qualifications(
         name = "high school diploma" if job.degree == "high school" else f"{job.degree} degree"
         notes.append(f"{name} {'found' if met else 'not found'}")
         if not met:
-            gaps.append(f"The posting asks for {article} {name}; none was recognised in your education section.")
+            gaps.append(f"The posting asks for {article} {name}; none was recognized in your education section.")
         elif in_progress:
             gaps.append("Your degree looks to be in progress. Check that the posting accepts current students.")
     for certificate in job.certifications:
@@ -343,6 +343,7 @@ def match(resume: ParsedResume, job: JobProfile, today: date | None = None) -> M
 
 
 def match_band(score: float) -> tuple[str, str]:
+    score = round(score)
     if score >= 75:
         return "Strong match", "good"
     if score >= 55:

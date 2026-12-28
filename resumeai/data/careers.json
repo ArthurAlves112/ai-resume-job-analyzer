@@ -1,5 +1,5 @@
 {
- "_about": "Hand-curated role profiles using names from skills.json. They describe typical entry-to-mid-level postings and are a starting point for exploration, not labour-market data.",
+ "_about": "Hand-curated role profiles using names from skills.json. They describe typical entry-to-mid-level postings and are a starting point for exploration, not labor-market data.",
  "roles": {
   "Data Analyst": {"core": ["SQL", "Excel", "Data Analysis", "Data Visualization", "Statistics", "Python"], "extra": ["Tableau", "Power BI", "Data Cleaning", "Communication", "Business Intelligence"], "about": "Turns data into reports and answers business questions."},
   "Data Scientist": {"core": ["Python", "Machine Learning", "Statistics", "SQL", "Data Analysis", "Model Evaluation"], "extra": ["scikit-learn", "Pandas", "A/B Testing", "Feature Engineering", "Data Visualization", "Deep Learning"], "about": "Builds statistical and predictive models to guide decisions."},
@@ -19,13 +19,13 @@
   "Product Manager": {"core": ["Product Management", "Roadmapping", "Stakeholder Management", "User Research", "Communication"], "extra": ["Agile", "Data Analysis", "A/B Testing", "Jira", "Strategic Planning"], "about": "Decides what to build and why, and aligns the team."},
   "Project Coordinator": {"core": ["Project Management", "Scheduling", "Communication", "Stakeholder Management", "Organization"], "extra": ["Jira", "Budgeting", "Microsoft Office", "Agile", "Time Management"], "about": "Keeps projects on schedule and people informed."},
   "Business Analyst": {"core": ["Business Analysis", "Data Analysis", "Stakeholder Management", "Excel", "Process Improvement"], "extra": ["SQL", "Agile", "Technical Writing", "Power BI", "Jira"], "about": "Translates business needs into requirements and improvements."},
-  "Financial Analyst": {"core": ["Financial Analysis", "Excel", "Financial Modeling", "Forecasting", "Accounting"], "extra": ["Budgeting", "PowerPoint", "SQL", "Data Analysis", "Attention to Detail"], "about": "Analyses performance and forecasts results."},
+  "Financial Analyst": {"core": ["Financial Analysis", "Excel", "Financial Modeling", "Forecasting", "Accounting"], "extra": ["Budgeting", "PowerPoint", "SQL", "Data Analysis", "Attention to Detail"], "about": "Analyzes performance and forecasts results."},
   "Accountant": {"core": ["Accounting", "Excel", "Accounts Payable", "Tax Preparation", "Attention to Detail"], "extra": ["QuickBooks", "Auditing", "Payroll", "ERP", "Compliance"], "about": "Keeps financial records accurate and compliant."},
   "Digital Marketing Specialist": {"core": ["Digital Marketing", "SEO", "Social Media", "Content Marketing", "Google Analytics"], "extra": ["Google Ads", "Email Marketing", "A/B Testing", "Canva", "HubSpot"], "about": "Plans and measures online campaigns."},
   "Sales Representative": {"core": ["Sales", "CRM", "Communication", "Negotiation", "Lead Generation"], "extra": ["Salesforce", "Account Management", "Customer Service", "Presentation Skills"], "about": "Finds customers and helps them buy."},
   "Customer Success Associate": {"core": ["Customer Service", "Communication", "Problem Solving", "Account Management", "CRM"], "extra": ["Salesforce", "Data Entry", "Training & Development", "Conflict Resolution"], "about": "Helps customers get value from a product."},
   "Operations Analyst": {"core": ["Operations Management", "Data Analysis", "Excel", "Process Improvement", "Supply Chain"], "extra": ["SQL", "Inventory Management", "Forecasting", "ERP", "Project Management"], "about": "Makes everyday operations faster and cheaper."},
-  "Administrative Assistant": {"core": ["Office Administration", "Scheduling", "Microsoft Office", "Communication", "Data Entry"], "extra": ["Organization", "Customer Service", "Event Planning", "Attention to Detail"], "about": "Keeps an office organised and responsive."},
+  "Administrative Assistant": {"core": ["Office Administration", "Scheduling", "Microsoft Office", "Communication", "Data Entry"], "extra": ["Organization", "Customer Service", "Event Planning", "Attention to Detail"], "about": "Keeps an office organized and responsive."},
   "Healthcare Assistant": {"core": ["Patient Care", "CPR", "Medical Terminology", "Communication", "Electronic Health Records"], "extra": ["Attention to Detail", "Teamwork", "Adaptability", "Phlebotomy"], "about": "Supports patients and clinical staff."}
  }
 }

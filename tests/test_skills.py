@@ -20,6 +20,7 @@ from resumeai.nlp.skills import all_skills, are_alternatives, extract_skills, in
         ("R&D lead. Go above and beyond. Vitamin C daily. You will excel here.", set()),
         ("We react swiftly and express interest in rest", set()),
         ("Contact me@python.org", set()),
+        ("Weekly sales reports for sales managers", set()),
     ],
 )
 def test_extraction(text, expected):

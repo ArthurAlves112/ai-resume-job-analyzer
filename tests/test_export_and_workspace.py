@@ -101,3 +101,8 @@ def test_output_sanitising():
 def test_analysis_without_job(sample_resume):
     result = run_analysis(sample_resume)
     assert result.job is None and result.match is None
+
+
+def test_diff_ignores_cosmetic_changes(sample_resume, sample_analysis):
+    result = optimize(sample_resume, Edits(), sample_analysis.job)
+    assert all(kind == " " for kind, _ in compare(sample_analysis, result.analysis).diff)
