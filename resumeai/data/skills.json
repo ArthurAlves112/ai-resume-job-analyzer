@@ -1,0 +1,88 @@
+{
+  "_format": "category -> skill -> aliases. The skill name is matched too. Prefix '=' is case-sensitive; prefix '~' is case-sensitive AND must appear in a list-like context (for ambiguous words such as R, C and Go). '!' as the first alias means: do not match the bare name.",
+  "skills": {
+    "Programming languages": {
+      "Python": ["python3", "python programming"],
+      "Java": ["java programming"], "JavaScript": ["js", "ecmascript", "es6"], "TypeScript": [],
+      "SQL": ["structured query language", "t-sql", "pl/sql"], "R": ["!", "~R", "r programming", "rstudio", "r studio"],
+      "C": ["!", "~C", "c programming"], "C++": ["cpp"], "C#": ["c sharp"], "Go": ["!", "golang", "~Go"], "Rust": ["!", "=Rust"],
+      "Ruby": [], "PHP": [], "Swift": ["!", "=Swift"], "Kotlin": [], "Scala": [], "MATLAB": [], "Perl": [], "Dart": ["!", "=Dart"],
+      "Bash": ["shell scripting", "bash scripting", "shell scripts"], "PowerShell": [], "HTML": ["html5"], "CSS": ["css3"], "VBA": [], "Assembly": ["!", "assembly language"]
+    },
+    "AI & machine learning": {
+      "Machine Learning": ["ml", "machine-learning models"], "Artificial Intelligence": ["ai"], "Deep Learning": ["neural networks", "neural network"],
+      "Natural Language Processing": ["nlp", "text mining", "text classification"], "Computer Vision": ["image classification", "object detection", "image recognition"],
+      "Generative AI": ["genai", "gen ai", "generative models"], "Large Language Models": ["llm", "llms", "large language model"], "Retrieval-Augmented Generation": ["=RAG", "retrieval augmented generation"],
+      "Prompt Engineering": ["prompt design"], "TensorFlow": [], "PyTorch": ["torch"], "Keras": [], "scikit-learn": ["sklearn", "scikit learn"], "XGBoost": ["lightgbm", "gradient boosting"],
+      "Hugging Face": ["huggingface", "transformers library"], "LangChain": ["langgraph", "llamaindex"], "OpenCV": [], "spaCy": ["nltk"],
+      "MLOps": ["ml ops", "model deployment", "model serving"], "MLflow": ["weights & biases"], "Feature Engineering": ["feature selection"],
+      "Model Evaluation": ["cross-validation", "cross validation", "model validation"], "Reinforcement Learning": [], "Recommender Systems": ["recommendation systems", "recommendation engine"],
+      "Time Series Analysis": ["time series", "time-series forecasting"], "Vector Databases": ["vector database", "pinecone", "faiss", "chromadb", "pgvector", "weaviate"], "Embeddings": ["sentence transformers", "semantic search"]
+    },
+    "Data & analytics": {
+      "Data Analysis": ["data analytics", "analytics", "analyzing data", "analyze data", "analyzed data", "analysing data"], "Data Science": [], "Data Visualization": ["data visualisation", "visualizations", "dashboards", "dashboarding"],
+      "Statistics": ["statistical analysis", "statistical modeling", "statistical methods"], "Pandas": [], "NumPy": [], "Matplotlib": ["seaborn", "plotly"], "Jupyter": ["jupyter notebook", "jupyter notebooks"],
+      "Tableau": [], "Power BI": ["powerbi"], "Looker": ["looker studio", "google data studio"], "Excel": ["!", "=Excel", "microsoft excel", "ms excel", "pivot tables", "=EXCEL"], "Google Sheets": [],
+      "A/B Testing": ["ab testing", "split testing", "experimentation"], "Data Cleaning": ["data wrangling", "data preparation", "data preprocessing", "cleaned data", "cleaning data"], "Data Modeling": ["data modelling", "dimensional modeling"],
+      "ETL": ["elt", "data pipelines", "data pipeline"], "Data Warehousing": ["data warehouse", "data warehouses"], "Business Intelligence": ["=BI"], "Forecasting": ["demand forecast", "sales forecast", "forecasts", "forecasted"], "Google Analytics": ["ga4"],
+      "Spark": ["!", "apache spark", "pyspark", "=Spark"], "Hadoop": ["=Hive", "mapreduce"], "Kafka": ["apache kafka"], "Airflow": ["apache airflow"], "dbt": ["!", "=dbt"], "Snowflake": ["!", "=Snowflake"], "BigQuery": ["big query"],
+      "Redshift": ["amazon redshift"], "Databricks": [], "SAS": ["!", "=SAS"], "SPSS": [], "Big Data": [], "Data Governance": ["data quality"], "Web Scraping": ["beautifulsoup", "beautiful soup", "scrapy", "selenium scraping"]
+    },
+    "Databases": {
+      "PostgreSQL": ["postgres"], "MySQL": ["mariadb"], "SQLite": [], "MongoDB": ["mongo"], "Redis": [], "Oracle Database": ["oracle db", "oracle sql"], "SQL Server": ["mssql", "ms sql"],
+      "DynamoDB": [], "Cassandra": [], "Elasticsearch": ["elastic search", "opensearch"], "NoSQL": ["no-sql"], "Neo4j": ["graph database"], "Database Design": ["database administration", "database management", "relational databases", "relational database"]
+    },
+    "Web & software": {
+      "React": ["!", "=React", "react.js", "reactjs"], "Angular": [], "Vue.js": ["vue", "vuejs", "nuxt"], "Next.js": ["nextjs"], "Svelte": [], "Node.js": ["nodejs", "node js"], "Express.js": ["expressjs", "=Express"],
+      "Django": [], "Flask": ["!", "=Flask"], "FastAPI": ["fast api"], "Streamlit": [], "Spring Boot": ["spring framework", "springboot"], ".NET": ["dotnet", "asp.net", ".net core"], "Ruby on Rails": ["=Rails"], "Laravel": [],
+      "REST APIs": ["rest api", "restful", "restful api", "restful apis", "=REST", "rest services", "rest service"], "GraphQL": [], "gRPC": [], "API Development": ["api design", "api integration", "building apis", "apis"], "Microservices": ["microservice", "micro-services"],
+      "Tailwind CSS": ["tailwind"], "Bootstrap": ["!", "=Bootstrap"], "jQuery": [], "Redux": [], "WordPress": [], "Shopify": [],
+      "Front-End Development": ["frontend", "front end", "frontend development", "front-end"], "Back-End Development": ["backend", "back end", "backend development", "back-end"], "Full-Stack Development": ["full stack", "full-stack", "fullstack"],
+      "Mobile Development": ["ios development", "android development", "mobile apps"], "React Native": [], "Flutter": [],
+      "Object-Oriented Programming": ["oop", "object oriented", "object-oriented design"], "Data Structures": ["data structures and algorithms", "algorithms"], "Software Development": ["software engineering", "software projects"], "System Design": ["distributed systems", "software architecture", "scalable systems"], "Debugging": ["troubleshooting"],
+      "Unit Testing": ["unit tests", "pytest", "junit", "jest", "automated testing", "automated tests", "test automation"], "Selenium": ["cypress", "playwright"], "Quality Assurance": ["=QA", "software testing", "test cases", "manual testing"], "Code Review": ["code reviews", "peer review"]
+    },
+    "Cloud & DevOps": {
+      "AWS": ["amazon web services", "aws lambda", "sagemaker", "=EC2", "=S3"], "Azure": ["microsoft azure"], "Google Cloud": ["gcp", "google cloud platform", "vertex ai"], "Docker": ["containerization", "containers", "containerized"], "Kubernetes": ["k8s", "=EKS", "=GKE", "=AKS"],
+      "Terraform": ["infrastructure as code", "=IaC", "cloudformation"], "Ansible": ["=Puppet", "=Chef"], "CI/CD": ["ci cd", "continuous integration", "continuous delivery", "continuous deployment"], "Jenkins": ["circleci"], "GitHub Actions": ["gitlab ci"], "Git": ["github", "gitlab", "version control"],
+      "Linux": ["unix", "ubuntu"], "DevOps": ["site reliability", "=SRE"], "Serverless": [], "Monitoring": ["!", "prometheus", "grafana", "datadog", "observability", "splunk"], "Cloud Computing": ["cloud infrastructure", "cloud platforms", "cloud services"], "Networking": ["!", "tcp/ip", "network administration", "computer networking", "=DNS", "routing and switching"], "Heroku": ["vercel", "netlify"]
+    },
+    "Security & IT": {
+      "Cybersecurity": ["cyber security", "information security", "infosec", "network security"], "Penetration Testing": ["pen testing", "ethical hacking"], "SIEM": ["security monitoring"], "Incident Response": [], "Vulnerability Management": ["vulnerability assessment", "vulnerability scanning"], "Identity & Access Management": ["=IAM", "access control", "oauth"],
+      "Risk Assessment": ["risk management", "risk analysis"], "Compliance": ["regulatory compliance", "gdpr", "hipaa", "sox compliance", "soc 2"], "IT Support": ["help desk", "helpdesk", "technical support", "desktop support"], "Active Directory": [], "ServiceNow": [], "Windows Server": [], "VMware": ["virtualization"], "ITIL": []
+    },
+    "Product & design": {
+      "Product Management": ["product strategy", "product owner"], "Roadmapping": ["product roadmap", "roadmaps", "roadmap"], "User Research": ["usability testing", "user interviews", "customer interviews"], "UX Design": ["user experience", "ux", "ux/ui", "ui/ux"], "UI Design": ["user interface", "interface design"], "Figma": [], "Sketch": ["!", "=Sketch"],
+      "Wireframing": ["wireframes", "prototyping", "prototypes"], "Adobe Photoshop": ["photoshop"], "Adobe Illustrator": ["!", "=Illustrator", "adobe illustrator"], "Adobe Creative Suite": ["creative cloud", "indesign", "after effects", "premiere pro"], "Graphic Design": [], "Design Systems": ["design system"], "Accessibility": ["wcag"], "Canva": []
+    },
+    "Business & operations": {
+      "Project Management": ["project planning", "managing projects", "project coordination"], "Agile": ["agile methodologies", "agile development"], "Scrum": ["sprint planning", "sprints"], "Kanban": [], "Jira": ["confluence"], "Business Analysis": ["requirements gathering", "business requirements"], "Process Improvement": ["process optimization", "continuous improvement", "lean", "six sigma"], "Change Management": [],
+      "Stakeholder Management": ["stakeholder communication", "stakeholder engagement", "stakeholders"], "Budgeting": ["budget management", "budgets"], "Operations Management": ["business operations"], "Supply Chain": ["supply chain management", "logistics", "procurement"], "Inventory Management": ["inventory control", "inventory"], "Vendor Management": ["vendor relations"], "Strategic Planning": ["business strategy"], "Scheduling": ["calendar management"], "Data Entry": [], "Office Administration": ["administrative support", "clerical"], "Microsoft Office": ["ms office", "microsoft 365", "office 365", "office suite"], "Microsoft Word": ["ms word"], "PowerPoint": ["ms powerpoint"], "Google Workspace": ["g suite", "google docs"], "SAP": ["!", "=SAP"], "ERP": ["erp systems", "netsuite"]
+    },
+    "Finance & accounting": {
+      "Financial Analysis": ["financial reporting", "variance analysis"], "Financial Modeling": ["financial models", "financial modelling", "valuation"], "Accounting": ["bookkeeping", "general ledger", "gaap"], "Accounts Payable": ["accounts receivable"], "Auditing": ["internal audit", "audits"], "Payroll": [], "QuickBooks": [], "Tax Preparation": ["taxation"], "Investment Analysis": ["portfolio management", "equity research"], "Bloomberg Terminal": ["=Bloomberg"]
+    },
+    "Marketing & sales": {
+      "Digital Marketing": ["online marketing", "marketing campaigns"], "SEO": ["search engine optimization", "=SEM"], "Content Marketing": ["content strategy", "content creation", "copywriting"], "Social Media": ["social media marketing", "social media management"], "Email Marketing": ["mailchimp", "email campaigns"], "Google Ads": ["ppc", "paid search", "paid media"], "Market Research": ["competitive analysis"], "Salesforce": [], "HubSpot": [], "CRM": ["customer relationship management"], "Sales": ["!", "~Sales", "b2b sales", "inside sales", "outside sales", "retail sales", "direct sales", "sales experience", "sales skills", "sales representative", "sales associate", "sales associates"], "Lead Generation": ["prospecting", "cold calling"], "Account Management": ["client relationships", "client management"], "Negotiation": ["negotiating"], "Brand Management": ["branding"], "Event Planning": ["event coordination", "event management"], "Public Relations": ["media relations"]
+    },
+    "Healthcare & science": {
+      "Patient Care": ["direct patient care"], "Electronic Health Records": ["ehr", "emr", "electronic medical records", "epic systems"], "Medical Terminology": [], "CPR": ["bls", "first aid"], "Phlebotomy": [], "Clinical Research": ["clinical trials"], "Laboratory Techniques": ["lab techniques", "pcr", "cell culture", "laboratory experience"], "Medical Billing": ["medical coding", "icd-10"], "Bioinformatics": [], "Medication Administration": []
+    },
+    "Engineering & trades": {
+      "CAD": ["autocad", "solidworks", "computer-aided design"], "Mechanical Design": ["mechanical engineering"], "Electrical Engineering": ["circuit design", "pcb design"], "Embedded Systems": ["embedded software", "firmware", "arduino", "raspberry pi"], "Robotics": ["=ROS"], "Quality Control": ["quality inspection"], "Manufacturing": ["lean manufacturing"], "OSHA Safety": ["osha", "workplace safety"], "Preventive Maintenance": ["equipment maintenance"], "Forklift Operation": ["forklift"], "Welding": [], "HVAC": []
+    },
+    "Professional skills": {
+      "Communication": ["verbal communication", "written communication", "communication skills", "communicator"], "Teamwork": ["team collaboration", "team player", "collaborate with team members", "collaborated with"], "Collaboration": ["cross-functional", "cross functional", "collaborate", "collaborating"], "Problem Solving": ["problem-solving", "problem solver", "solve problems", "solve technical problems", "solving problems"], "Leadership": ["team leadership", "leading teams", "led a team"], "Critical Thinking": ["analytical thinking", "analytical skills"], "Time Management": ["prioritization", "meet deadlines", "multitasking"], "Adaptability": ["flexibility", "fast-paced environment"], "Attention to Detail": ["detail-oriented", "detail oriented"], "Organization": ["!", "organizational skills", "highly organized"], "Creativity": ["creative thinking"], "Presentation Skills": ["public speaking", "presenting", "delivered presentations", "presentations"], "Mentoring": ["mentorship", "mentored", "coaching"], "Customer Service": ["customer support", "customer experience", "client service"], "Conflict Resolution": ["de-escalation"], "Training & Development": ["training staff", "employee training", "trained new"], "Teaching": ["tutoring", "classroom instruction", "curriculum development", "lesson planning"], "Recruiting": ["talent acquisition"], "Technical Writing": ["technical documentation", "documentation"], "Research": ["research skills"], "Bilingual": ["fluent in spanish", "fluent in portuguese", "multilingual"]
+    }
+  },
+  "implies": {
+    "PostgreSQL": ["SQL", "Database Design"], "MySQL": ["SQL"], "SQLite": ["SQL"], "SQL Server": ["SQL"], "Oracle Database": ["SQL"], "BigQuery": ["SQL", "Data Warehousing"], "Redshift": ["SQL", "Data Warehousing"], "Snowflake": ["SQL", "Data Warehousing"], "dbt": ["SQL"],
+    "MongoDB": ["NoSQL"], "DynamoDB": ["NoSQL"], "Cassandra": ["NoSQL"],
+    "PyTorch": ["Deep Learning", "Machine Learning"], "TensorFlow": ["Deep Learning", "Machine Learning"], "Keras": ["Deep Learning", "Machine Learning"], "scikit-learn": ["Machine Learning"], "XGBoost": ["Machine Learning"], "Deep Learning": ["Machine Learning"], "Computer Vision": ["Machine Learning"], "Natural Language Processing": ["Machine Learning"], "Reinforcement Learning": ["Machine Learning"], "MLOps": ["Machine Learning"],
+    "Machine Learning": ["Artificial Intelligence"], "Large Language Models": ["Artificial Intelligence", "Generative AI"], "Generative AI": ["Artificial Intelligence"], "LangChain": ["Large Language Models"], "Hugging Face": ["Natural Language Processing"], "Retrieval-Augmented Generation": ["Large Language Models"],
+    "Pandas": ["Python", "Data Analysis"], "NumPy": ["Python"], "Django": ["Python", "Back-End Development"], "Flask": ["Python"], "FastAPI": ["Python", "API Development"], "Streamlit": ["Python"], "Matplotlib": ["Data Visualization"], "Tableau": ["Data Visualization", "Business Intelligence"], "Power BI": ["Data Visualization", "Business Intelligence"], "Looker": ["Data Visualization", "Business Intelligence"],
+    "React": ["JavaScript", "Front-End Development"], "Angular": ["JavaScript", "Front-End Development"], "Vue.js": ["JavaScript", "Front-End Development"], "Next.js": ["React", "JavaScript"], "Node.js": ["JavaScript", "Back-End Development"], "Express.js": ["Node.js", "JavaScript"], "Spring Boot": ["Java"], "Laravel": ["PHP"], "Ruby on Rails": ["Ruby"], "React Native": ["Mobile Development"], "Flutter": ["Mobile Development"], "REST APIs": ["API Development"], "GraphQL": ["API Development"],
+    "AWS": ["Cloud Computing"], "Azure": ["Cloud Computing"], "Google Cloud": ["Cloud Computing"], "Kubernetes": ["Docker"], "Jenkins": ["CI/CD"], "GitHub Actions": ["CI/CD", "Git"], "Scrum": ["Agile"], "Kanban": ["Agile"], "Data Structures": ["Software Development"], "Full-Stack Development": ["Front-End Development", "Back-End Development"], "Airflow": ["ETL"], "Spark": ["Big Data"], "Hadoop": ["Big Data"],
+    "Teamwork": ["Collaboration"], "Collaboration": ["Teamwork"], "Google Ads": ["Digital Marketing"], "SEO": ["Digital Marketing"], "Email Marketing": ["Digital Marketing"], "Salesforce": ["CRM"], "HubSpot": ["CRM"], "Microsoft Office": ["Microsoft Word", "PowerPoint"]
+  }
+}

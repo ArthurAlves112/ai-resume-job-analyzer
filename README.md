@@ -1,75 +1,99 @@
-# 📄 AI Resume & Job Match Analyzer
+# ResumeAI: AI Resume & Job Match Analyzer
 
-An interactive resume analysis tool built with **Python and Streamlit**. Upload or paste a resume, compare it against a job description, and receive feedback to help improve your resume.
+[![CI](https://github.com/ArthurAlves112/ai-resume-job-analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/ArthurAlves112/ai-resume-job-analyzer/actions/workflows/ci.yml)
 
-[🚀 **Try the Live App**](https://ai-resume-job-analyzer-8brbgqwpwxmmx2r384grhu.streamlit.app/)
+Upload a resume, compare it with a job posting, and export a stronger version. Every score is explained, every edit needs your approval, and it runs on free, local tools: no API keys and no paid AI.
 
-## ✨ Features
+**[Try the live app](https://ai-resume-job-analyzer-8brbgqwpwxmmx2r384grhu.streamlit.app/)** (click *Load sample resume and job* to see it in seconds)
 
-- **PDF Resume Upload:** Upload a PDF and automatically extract its text.
-- **Resume Quality Score:** Check for important resume sections.
-- **Job Match Analysis:** Compare resume skills against job requirements.
-- **Skill Breakdown:** Identify matching skills and skills to develop.
-- **Smart Resume Feedback:** Receive suggestions for improving resume wording.
-- **Bullet-Point Improvements:** Find common weak phrases and get stronger wording suggestions.
-- **Sample Demo:** Try the application with built-in sample information.
-- **Downloadable Reports:** Download your analysis results.
-- **Clear All:** Reset the inputs and start a new analysis.
+![Dashboard with ATS readiness and job match scores](docs/screenshots/dashboard.png)
 
-## 🛠️ Technologies Used
+## What it does
 
-- Python
-- Streamlit
-- PyPDF
-- Regular Expressions (Regex)
+| | |
+|---|---|
+| **ATS scan** | Reads PDF, DOCX and TXT. Detects columns, tables, text boxes, images and hidden header text. Scores the resume against a published rubric. |
+| **Job match** | Parses a posting into requirements, then finds the resume line that best supports each one. Shows found, missing and implied skills. |
+| **Optimize** | Rewrites weak statements, drafts a summary, tailors skills and order to the job, and asks for details only you know. |
+| **Export** | One-column resume in DOCX, PDF or text, plus a full report. The exported file is scanned again to measure the "after" score. |
+| **Versions** | History, side-by-side comparison, and a workspace file you can save and reload. |
+| **Batch and careers** | Rank several of your resumes against one job. Explore roles that overlap with your skills. |
 
-## ⚙️ How It Works
+## Engineering highlights
 
-1. Upload a PDF resume or paste resume text.
-2. Paste a job description.
-3. Click **Analyze My Resume**.
-4. Review the resume quality score and job match results.
-5. Review feedback and improvement suggestions.
-6. Download your analysis report.
+- **A neural model on a free server.** MiniLM is quantized from 90 MB to 23 MB and runs with ONNX Runtime and a small hand-written tokenizer, with no PyTorch.
+- **Measured, not assumed.** On a small held-out set, the matching method ranks relevant evidence above distractors with an AUC of 0.83, against 0.42 for word overlap. [Method and caveats](docs/EVALUATION.md).
+- **A fact guard for rewriting.** Any automatic rewrite that adds a number, skill or claim is rejected. "Helped build" becomes "Contributed to building", never "Built".
+- **Layout-aware parsing.** Word positions reveal two-column pages so text is read in human order, without mistaking right-aligned dates for a column.
+- **Tested on real files.** The suite builds actual PDFs and DOCX files (two-column, scanned, encrypted, corrupt) and drives the whole Streamlit app.
 
-## 🧠 Skills Demonstrated
+## Screenshots
 
-- Python programming
-- Text processing
-- PDF text extraction
-- Keyword matching
-- Data analysis
-- Streamlit application development
-- User interface design
+| Job match | Optimize |
+|---|---|
+| ![Job match page](docs/screenshots/job-match.png) | ![Optimize page](docs/screenshots/optimize.png) |
 
+| ATS scan | Versions |
+|---|---|
+| ![ATS scan page](docs/screenshots/ats-scan.png) | ![Versions page](docs/screenshots/versions.png) |
 
-## 💻 Run Locally
+All names and companies shown are fictional.
 
-1. Clone the repository:
+## Run it locally
 
-   `git clone https://github.com/ArthurAlves112/ai-resume-job-analyzer.git`
+Requires Python 3.11 or newer.
 
-2. Open the project folder:
+```bash
+git clone https://github.com/ArthurAlves112/ai-resume-job-analyzer.git
+cd ai-resume-job-analyzer
+python -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-   `cd ai-resume-job-analyzer`
+To deploy on Streamlit Community Cloud, point a new app at `app.py`. No secrets are needed.
 
-3. Install dependencies:
+## Project layout
 
-   `pip install -r requirements.txt`
+```
+app.py          Entry point and navigation
+ui/             Streamlit pages, components, charts, session state
+resumeai/       The engine. Does not import Streamlit
+  parsing/      PDF, DOCX and text to structured resume
+  nlp/          Skills taxonomy, embeddings, writing vocabulary
+  ats/          Readiness rubric
+  matching/     Job parser and match engine
+  optimize/     Rewriter, fact guard, tailoring
+  export/       DOCX, PDF and report writers
+evaluation/     Labeled pairs and the evaluation script
+tests/          Engine and full-app tests
+```
 
-4. Run the application:
+More detail: [Architecture](docs/ARCHITECTURE.md) · [Features and scoring](docs/FEATURES.md) · [Evaluation](docs/EVALUATION.md) · [Testing](docs/TESTING.md) · [Audit and roadmap](docs/ROADMAP.md)
 
-   `streamlit run app.py`
+## Privacy
 
-## ⚠️ Limitations
+Resumes are processed in session memory. The app does not write them to disk or a database, log their contents, or send them to an outside AI service. The public demo runs on Streamlit's servers; run it locally for full control.
 
-The analyzer uses a predefined skills database and keyword matching to calculate results. It does not use a generative AI model, and its match score does not predict hiring decisions.
+## Limitations
 
-## 👨‍💻 Author
+- The ATS score is this project's own rubric. It does not reproduce a vendor's system, guarantee a resume will pass, or predict hiring.
+- English only. Scanned PDFs need to be exported as text first.
+- Rewriting is rule-based, not generative. A model good enough to write freely does not fit in free hosting, and smaller ones tend to invent facts.
+- The skills list and role profiles are curated by hand and will miss some niche skills.
+- The evaluation set is small and written by the project. It compares methods; it does not prove real-world accuracy.
+- Not validated or audited for screening other people, so please do not use it that way.
 
-**Arthur Alves**
+## Possible next steps
 
-Built with Python and Streamlit to demonstrate practical programming, text processing, application development, and problem-solving skills.
+- Optional local language model (through Ollama) for freer rewriting, still behind the fact guard
+- A larger evaluation set labeled by several people
+- Optical character recognition for scanned resumes
+- More languages
 
-- GitHub: [ArthurAlves112](https://github.com/ArthurAlves112)
-- Live Project: [AI Resume & Job Match Analyzer](https://ai-resume-job-analyzer-8brbgqwpwxmmx2r384grhu.streamlit.app/)
+## Author
+
+**Arthur Alves** · [GitHub](https://github.com/ArthurAlves112)
+
+Third-party assets: [all-MiniLM-L6-v2](resumeai/assets/minilm/NOTICE.txt) (Apache 2.0), Source Sans 3 and Instrument Sans (SIL Open Font License).
